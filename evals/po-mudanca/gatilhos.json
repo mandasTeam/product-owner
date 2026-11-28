@@ -1,0 +1,42 @@
+[
+ {
+  "consulta": "esse plano em docs/plano tá enorme e cheio de coisa que ninguém pediu, enxuga",
+  "deve_disparar": true
+ },
+ {
+  "consulta": "o cliente pediu pra incluir exportação em PDF no meio do projeto, como fica o plano?",
+  "deve_disparar": true
+ },
+ {
+  "consulta": "o devops sugeriu trocar o banco pra postgres antes de continuar, isso muda o escopo?",
+  "deve_disparar": true
+ },
+ {
+  "consulta": "o financeiro agora quer a exportação antes do relatório de comissão, reorganiza as tarefas que já tão com o devops",
+  "deve_disparar": true
+ },
+ {
+  "consulta": "tenho uma ideia de app pra controlar o estoque da lanchonete da minha tia, me ajuda a ver o que dá pra fazer primeiro?",
+  "deve_disparar": false,
+  "vizinha": "po-descoberta"
+ },
+ {
+  "consulta": "a issue #42 pede relatório de comissão por vendedor, quebra isso em tarefas com critério de aceite",
+  "deve_disparar": false,
+  "vizinha": "po-escopo"
+ },
+ {
+  "consulta": "atualiza o CHANGELOG com o que mudou nessa versão",
+  "deve_disparar": false
+ },
+ {
+  "consulta": "cria uma skill pro agente revisar escopo de projeto",
+  "deve_disparar": false,
+  "vizinha": "skill-author"
+ },
+ {
+  "consulta": "deixa o README do repo do trabalho bonito, com banner e tudo",
+  "deve_disparar": false,
+  "vizinha": "readme-design"
+ }
+]

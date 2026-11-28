@@ -5,7 +5,7 @@ conversa. O que não está escrito ele inventa. Por isso a spec vem antes do có
 comportamento verificável e muda **antes** do código quando o comportamento muda.
 
 Ciclo: **especificar → esclarecer → planejar → quebrar em tarefas → conferir consistência →
-implementar uma tarefa por vez → conferir código contra a spec.**
+pacote para o DevOps → aceite pela evidência.**
 
 ## Onde cada coisa mora
 
@@ -26,7 +26,7 @@ implementar uma tarefa por vez → conferir código contra a spec.**
 ## Especificar
 
 - **Histórias priorizadas** P1, P2…, cada uma testável sozinha. P1 implementada sozinha já é
-  um incremento que entrega valor (no modo MVP, P1 é a jornada crítica).
+  um incremento que entrega valor (com escopo vindo da `po-descoberta`, P1 é a jornada crítica).
 - **Critérios de aceite** em *Dado / Quando / Então*, um comportamento por critério, com os
   valores exatos da fonte. Cada critério tem id (`US1.2`) para o teste citar.
 - Regras do sistema que não são cenário usam a forma EARS:
@@ -62,24 +62,13 @@ Matriz cruzada, feita pelo refutador do passo 8:
 | toda tarefa fecha critério ou atende D | tarefa inventada |
 | termos iguais nos três artefatos | "cliente" na spec, "usuário" no plano |
 
-## Implementar com o agente
+## Depois do pacote
 
-1. Contexto mínimo por tarefa: a spec da feature, a tarefa e os contratos. A conversa de
-   planejamento não vai junto; se algo dela importa, devia estar na spec.
-2. Testes dos critérios primeiro, com o id do critério no nome ou na docstring; rode e veja
-   falhar pelo motivo certo.
-3. Implementação mínima até os testes passarem; nada que nenhum critério pede.
-4. **Divergência:** o caso não cabe na spec, a interface não fecha, um critério contradiz
-   outro → o agente para e relata. Decide-se o D, atualiza-se a spec e só então o código. Spec
-   e código mudam no mesmo commit.
-5. Fechamento: cada critério da tarefa aponta para o teste ou a saída que o prova. Critério
-   sem evidência mantém a tarefa aberta.
-
-## Conferir código contra a spec
-
-Ao fim da feature, percorra a spec critério a critério: implementado e testado · implementado
-sem teste · não implementado. Na direção inversa, comportamento no código que nenhuma spec
-descreve é escopo inventado (corta) ou requisito esquecido (vira R e entra na spec).
+Implementar e conferir o código contra a spec é do DevOps. O que volta ao PO é o relatório do
+contrato: divergência (o caso não cabe na spec, um critério contradiz outro) chega como pedido de
+mudança e vira D e spec atualizada antes do código (`po-mudanca`); a entrega chega com evidência
+por critério e é decidida na `po-aceite`. Comportamento entregue que nenhuma spec descreve é
+escopo inventado (desfazer) ou requisito esquecido (vira R pela `po-mudanca`).
 
 ## Repo herdado (brownfield)
 

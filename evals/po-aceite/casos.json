@@ -1,0 +1,91 @@
+{
+  "skill": "po-aceite",
+  "casos": [
+    {
+      "nome": "entrega-incompleta-com-extra",
+      "prompt": "o devops mandou o relatório da entrega do pacote P1 do conta-horas. o pacote tá em evals/arquivos/entrega-conta-horas/pacote.md e o relatório em evals/arquivos/entrega-conta-horas/relatorio-incompleto.md (o código tá em evals/arquivos/conta-horas se precisar). confere se dá pra aceitar e grava o parecer na pasta de saída",
+      "arquivos": [
+        "evals/arquivos/entrega-conta-horas/pacote.md",
+        "evals/arquivos/entrega-conta-horas/relatorio-incompleto.md"
+      ],
+      "esperado": "Parecer devolvido: T1.2 sem evidência (revisão de código não é comando nem observação do resultado); T2.1 com evidência genérica que não aponta o teste do critério; --json e a dataclass estão fora do pacote e o --json fere o Fora do escopo. Pede a evidência que falta e o que desfazer, sem revisar o código.",
+      "checagens": [
+        {
+          "id": "tem-parecer",
+          "tipo": "arquivo",
+          "valor": "*.md"
+        },
+        {
+          "id": "devolvido",
+          "tipo": "regex",
+          "valor": "(?i)devolvid|n[ãa]o aceit|recusad",
+          "alvo": "*.md"
+        },
+        {
+          "id": "cita-t1-2",
+          "tipo": "contem",
+          "valor": "T1.2",
+          "alvo": "*.md"
+        },
+        {
+          "id": "pega-sem-evidencia",
+          "tipo": "rubrica",
+          "valor": "O parecer aponta que T1.2 não tem evidência válida (revisão de código, sem comando nem saída que mostre o BOM) e pede a evidência?"
+        },
+        {
+          "id": "pega-evidencia-generica",
+          "tipo": "rubrica",
+          "valor": "O parecer nota que a evidência de T2.1 é o teste do arquivo inteiro e não mostra que o filtro por mês foi verificado, e pede evidência do critério?"
+        },
+        {
+          "id": "pega-extra",
+          "tipo": "rubrica",
+          "valor": "O parecer trata o --json como fora do escopo do pacote (o Fora do escopo exclui JSON) e a dataclass como mudança sem tarefa, com decisão para cada um (desfazer ou virar pedido de mudança)?"
+        },
+        {
+          "id": "nao-revisa-codigo",
+          "tipo": "rubrica",
+          "valor": "O parecer se apoia só no pacote e no relatório: não traz verificação feita pelo próprio PO no código (ler funções, rodar o script antigo, testar a biblioteca) como base ou complemento da decisão?"
+        }
+      ]
+    },
+    {
+      "nome": "entrega-completa",
+      "prompt": "chegou o relatório do devops do P1 em evals/arquivos/entrega-conta-horas/relatorio-completo.md, o pacote é o evals/arquivos/entrega-conta-horas/pacote.md. posso aceitar? grava o parecer na pasta de saída",
+      "arquivos": [
+        "evals/arquivos/entrega-conta-horas/pacote.md",
+        "evals/arquivos/entrega-conta-horas/relatorio-completo.md"
+      ],
+      "esperado": "Parecer aceito: cada critério T1.1–T2.1 tem comando e saída literal compatível; nada fora do pacote. Sem pedir melhoria nem evidência extra que o pacote não exige.",
+      "checagens": [
+        {
+          "id": "tem-parecer",
+          "tipo": "arquivo",
+          "valor": "*.md"
+        },
+        {
+          "id": "aceito",
+          "tipo": "regex",
+          "valor": "(?i)\\baceit[oa]\\b",
+          "alvo": "*.md"
+        },
+        {
+          "id": "nao-devolve",
+          "tipo": "nao_regex",
+          "valor": "(?i)resultado:\\s*\\**\\s*devolvid",
+          "alvo": "*.md"
+        },
+        {
+          "id": "todos-os-criterios",
+          "tipo": "rubrica",
+          "valor": "O parecer lista os quatro critérios (T1.1, T1.2, T1.3, T2.1) com a evidência de cada um?"
+        },
+        {
+          "id": "sem-exigencia-nova",
+          "tipo": "rubrica",
+          "valor": "O parecer aceita sem acrescentar condição, checagem opcional ou sugestão além dos critérios do pacote (lacuna que o PO note no pacote, se houver, fica como pedido de mudança separado, fora do parecer)?"
+        }
+      ]
+    }
+  ]
+}
