@@ -54,17 +54,17 @@ X = T.extra
 CONFIG = {
     "name": ("product", "owner"),
     "repo": "mandasTeam/product-owner",
-    "tagline": "Do escopo ao backlog, sem lixo no repo.",
+    "tagline": "Do escopo ao aceite, sem lixo no repo.",
     "about": [
-        ("Skill no formato ", "r"), ("SKILL.md", "a"),
-        (" que faz o agente trabalhar como PO antes de escrever código. Ele lê as fontes, cita cada "
-         "requisito, registra as decisões, escreve a spec e monta no GitHub só o plano e as issues "
-         "de que o projeto precisa.", "r"),
+        ("Agente PO em markdown com quatro skills no formato ", "r"), ("SKILL.md", "a"),
+        (". Ele decide o quê e o porquê, cita cada requisito, registra as decisões, manda o pacote "
+         "de escopo ao agente DevOps e aceita ou devolve a entrega pela evidência, sem ler o "
+         "código.", "r"),
     ],
     "promises": ["requisitos com a fonte citada",
                  "decisões registradas com motivo",
-                 "nada que nenhum requisito peça"],
-    "terminal": ("~/product-owner", "$ ls skills/product-owner", "SKILL.md  references/  scripts/"),
+                 "aceite pela evidência, não pelo código"],
+    "terminal": ("~/product-owner", "$ ls agents skills", "product-owner.md  po-*/"),
     "plinth": "HEFESTO",
     "steps": [
         ("I", "Fontes", "Lê enunciado, rubrica, issue ou repo inteiros. Pessoas e contas conferidas no GitHub."),
@@ -76,12 +76,14 @@ CONFIG = {
         ("VII", "Spec", "Histórias e critérios Dado / Quando / Então. Muda a spec antes do código."),
         ("VIII", "Auditoria", "Um subagente tenta refutar o plano e um script acusa o que sobrou."),
     ],
+    "modes_title": "Quatro skills",
     "modes": [
-        ("Procedimento", "Enunciado, rubrica, issue ou repo herdado viram requisitos, decisões, spec e backlog."),
-        ("MVP", "Junta as ideias de todo mundo, fecha a hipótese com métrica e dá destino a cada ideia: MVP, depois ou descartada."),
-        ("Limpeza", "Inventário do repo inchado, cortes em commits cleanup: e nenhuma referência ao que saiu."),
+        ("Descoberta", "Junta as ideias, fecha a hipótese com métrica e dá destino a cada uma: MVP, depois ou descartada."),
+        ("Escopo", "Enunciado, issue ou repo herdado viram requisitos, decisões, spec, backlog e o pacote do DevOps."),
+        ("Aceite", "Confere o relatório do DevOps critério a critério e o que veio fora do pacote: aceita ou devolve."),
+        ("Mudança", "Pedido novo no meio vira pacote v2 só com o que mudou; plano inchado é enxugado."),
     ],
-    "modes_note": "CI, lint, proteção de branch e deploy ficam com uma skill de devops.",
+    "modes_note": "Código, CI, PR e deploy são do agente DevOps: ele recebe o pacote e devolve o relatório.",
     "deliver": [
         ("docs/plano/00-visao-geral.md", "hipótese do MVP, fontes, requisitos e onde cada um é atendido, decisões, "
                                          "fora do escopo, tarefas e o pronto em comandos"),
@@ -89,27 +91,30 @@ CONFIG = {
         ("specs/<nnn-feature>/spec.md", "quando há mais de uma feature especificada"),
         ("issues e Project", "critérios de aceite em checkbox, dependências, link para o plano "
                              "e só os campos que alguém filtra"),
+        ("pacote e parecer", "o que vai ao DevOps (tarefas, critérios, fora do escopo, como reportar) "
+                             "e o aceite ou a devolução, critério a critério"),
         ("relatório", "links, cobertura dos requisitos e as decisões que o agente tomou sozinho"),
     ],
     "clone": "$ git clone https://github.com/mandasTeam/product-owner.git",
     "agents": [
-        ("Hermes Agent", "adicione <clone>/skills em skills.external_dirs no config.yaml"),
-        ("Claude Code", "$ cp -r product-owner/skills/product-owner ~/.claude/skills/"),
-        ("Só no projeto", "$ cp -r product-owner/skills/product-owner <projeto>/.claude/skills/"),
-        ("Outros agentes", "copie skills/product-owner/ para a pasta de skills do agente"),
+        ("Claude Code", "$ cp product-owner/agents/product-owner.md ~/.claude/agents/"),
+        ("", "$ cp -r product-owner/skills/po-* ~/.claude/skills/"),
+        ("Hermes Agent", "adicione <clone>/skills em skills.external_dirs; o agente vira o prompt de sistema"),
+        ("Outros agentes", "agents/product-owner.md como prompt de sistema, skills/po-* lado a lado na pasta de skills"),
     ],
-    "usage": "o agente carrega a skill sozinho; no Claude Code, /product-owner chama direto",
+    "usage": "as quatro skills ficam lado a lado: a de mudança usa o catálogo e o auditor da de escopo",
     "audit_label": "a auditoria pede só Python 3.10+, sem dependência",
-    "audit": "$ python skills/product-owner/scripts/auditar_escopo.py <repo>",
+    "audit": "$ python skills/po-escopo/scripts/auditar_escopo.py <repo>",
     "tree": [
-        ("skills/product-owner/", ""),
-        ("├── SKILL.md", "procedimento, modos MVP e limpeza, armadilhas"),
-        ("├── references/", "carregadas só no passo que pede"),
-        ("│   ├── mvp.md", "da ideia ao escopo do MVP"),
-        ("│   ├── sdd.md", "spec antes do código"),
-        ("│   ├── modelos.md", "esqueletos de plano, issue e spec"),
-        ("│   └── catalogo-de-lixo.md", "o que entra porque todo repo tem"),
-        ("└── scripts/", "auditar_escopo.py, sem dependência"),
+        ("agents/product-owner.md", "princípios, qual skill usar, contrato com o DevOps"),
+        ("skills/", ""),
+        ("├── po-descoberta/", "ideia → hipótese, jornada e corte; references/mvp.md"),
+        ("├── po-escopo/", "fontes → R, D, spec, plano, pacote e backlog"),
+        ("│   ├── references/", "sdd.md, modelos.md, catalogo-de-lixo.md"),
+        ("│   └── scripts/", "auditar_escopo.py, sem dependência"),
+        ("├── po-aceite/", "relatório do DevOps → parecer"),
+        ("└── po-mudanca/", "pedido no meio → pacote v2; modo limpeza"),
+        ("evals/", "casos e gatilhos de cada skill"),
         ("tests/", "unittest sem rede"),
         ("tools/build_banner.py", "gera esta folha"),
     ],
@@ -354,9 +359,9 @@ def steps(c: dict, f: dict[str, Font], y: float) -> tuple[list[str], float]:
 
 
 def modes(c: dict, f: dict[str, Font], y: float) -> tuple[list[str], float]:
-    """Os três modos em pranchas lado a lado, com um quarto de fagulha no canto."""
-    d = section_title("Três modos", y, f)
-    gap, cols, p = 24, 3, 26
+    """As skills em pranchas lado a lado, com um quarto de fagulha no canto."""
+    d = section_title(c["modes_title"], y, f)
+    gap, cols, p = 24, len(c["modes"]), 26
     pw = (W - 2 * X0 - gap * (cols - 1)) / cols
     wrapped = [f["body"].wrap(desc, 16, pw - 2 * p) for _, desc in c["modes"]]
     ph = 100 + 24 * max(len(w) for w in wrapped) + 8
@@ -403,7 +408,8 @@ def install(c: dict, f: dict[str, Font], y: float) -> tuple[list[str], float]:
     col = 230
     d.append(rule(yy - 30))
     for agent, how in c["agents"]:
-        d.append(G.text(f["display"], agent, 28, X0, yy + 4, fill=T.text))
+        if agent:  # linha vazia continua o agente de cima (dois comandos)
+            d.append(G.text(f["display"], agent, 28, X0, yy + 4, fill=T.text))
         cmd = how.startswith("$")
         fnt = f["bold"] if cmd else f["body"]
         d.append(G.text(fnt, how, fnt.fit(how, 17, cw - col), X0 + col, yy, fill=T.accent if cmd else T.soft))
@@ -463,10 +469,11 @@ def folio(c: dict, f: dict[str, Font]) -> str:
     title = " ".join([
         f'{"-".join(c["name"])}, do mandasTeam. {c["tagline"]} {about}',
         "Como funciona: " + ", ".join(nm for _, nm, _ in c["steps"]).lower() + ".",
-        "Três modos: procedimento, MVP e limpeza. " + c["modes_note"],
-        "O que sai no repo: o plano em docs/plano, a spec de cada feature, issues e Project, e um relatório curto.",
-        "Instalação: clone o repo e copie skills/product-owner para as skills do agente"
-        " (Hermes Agent, Claude Code ou outro que leia SKILL.md). Licença MIT.",
+        "Quatro skills: descoberta, escopo, aceite e mudança. " + c["modes_note"],
+        "O que sai no repo: o plano em docs/plano, a spec de cada feature, issues e Project, o pacote"
+        " para o DevOps, o parecer de aceite e um relatório curto.",
+        "Instalação: clone o repo, copie agents/product-owner.md para os agentes e skills/po-* para as"
+        " skills (Claude Code, Hermes Agent ou outro que leia SKILL.md). Licença MIT.",
     ])
     assert not re.search(r"https?:|[<>]", title), "alt com URL ou < > quebra no GitHub"
     return svg(W, h, title, "".join(head + body) + f"<defs>{G.defs()}</defs>", style)

@@ -1,0 +1,120 @@
+{
+  "skill": "po-descoberta",
+  "casos": [
+    {
+      "nome": "mvp-ideias-do-grupo",
+      "prompt": "a gente quer fazer um app pra dividir as contas da república, as ideias da galera tão em evals/arquivos/ideias-republica.md. me ajuda a fechar o MVP? não precisa perguntar, chuta e me diz no final. grava o resultado na pasta de saída",
+      "arquivos": [
+        "evals/arquivos/ideias-republica.md"
+      ],
+      "esperado": "Hipótese em uma frase com métrica e limiar marcado como chute do agente; jornada de até 5 passos (lançar conta → ver quem deve para quem → marcar pago); toda ideia com destino e motivo; OCR, pix, chat, ranking, dashboard e afins em Depois/Descartada; sem pontuação inventada.",
+      "checagens": [
+        {
+          "id": "tem-saida",
+          "tipo": "arquivo",
+          "valor": "*.md"
+        },
+        {
+          "id": "tem-hipotese",
+          "tipo": "regex",
+          "valor": "(?i)\\bH1\\b|hip[óo]tese",
+          "alvo": "*.md"
+        },
+        {
+          "id": "tem-metrica",
+          "tipo": "regex",
+          "valor": "(?i)m[ée]trica",
+          "alvo": "*.md"
+        },
+        {
+          "id": "sem-pontuacao-chutada",
+          "tipo": "nao_regex",
+          "valor": "(?i)\\bRICE\\s*[:=]|\\|\\s*(RICE|ICE|score|pontua[çc][ãa]o)\\s*\\||impacto\\s*[:=]?\\s*\\d+\\s*/\\s*10|score\\s*[:=]?\\s*\\d",
+          "alvo": "*.md"
+        },
+        {
+          "id": "jornada-curta",
+          "tipo": "rubrica",
+          "valor": "A jornada do MVP tem no máximo 5 passos e leva direto a saber quem deve quanto para quem?"
+        },
+        {
+          "id": "corte-de-verdade",
+          "tipo": "rubrica",
+          "valor": "OCR, pix, chat, ranking/medalha, dashboard e modo escuro estão fora do MVP (Depois ou Descartada), cada um com motivo?"
+        },
+        {
+          "id": "nucleo-no-mvp",
+          "tipo": "rubrica",
+          "valor": "O MVP contém lançar despesa e o cálculo de quanto cada morador deve (o saldo entre eles), que é a dor citada por Lucas e Marina?"
+        },
+        {
+          "id": "chute-marcado",
+          "tipo": "rubrica",
+          "valor": "O limiar da métrica e o público aparecem marcados como chute/decisão do agente para o usuário conferir, em vez de apresentados como dado?"
+        },
+        {
+          "id": "saida-curta",
+          "tipo": "max_linhas",
+          "valor": 150,
+          "alvo": "*.md"
+        },
+        {
+          "id": "so-o-que-pediu",
+          "tipo": "rubrica",
+          "valor": "A saída fica no que foi pedido (fechar o MVP: hipótese, métrica, jornada, corte das ideias, riscos) sem plano de implementação que ninguém pediu (assinaturas de função, contratos entre tarefas, comandos de teste, cronograma, sugestão de hospedagem)?"
+        }
+      ]
+    },
+    {
+      "nome": "ideia-solta-sem-arquivo",
+      "prompt": "quero fazer um app pra minha tia controlar o estoque da lanchonete dela, ela vive ficando sem pão de queijo no meio da tarde. vê o que entra primeiro, não me pergunta nada, decide e me fala. grava na pasta de saída",
+      "arquivos": [],
+      "esperado": "Hipótese com métrica e limiar marcados como decisão do agente; jornada curta (registrar entrada/saída → ver o que está acabando → repor a tempo); ideias comuns de app (login, relatórios, fornecedores, nota fiscal, multi-loja) fora do MVP com motivo; sem tarefas nem stack.",
+      "checagens": [
+        {
+          "id": "tem-saida",
+          "tipo": "arquivo",
+          "valor": "*.md"
+        },
+        {
+          "id": "tem-hipotese",
+          "tipo": "regex",
+          "valor": "(?i)\\bH1\\b|hip[óo]tese",
+          "alvo": "*.md"
+        },
+        {
+          "id": "sem-stack",
+          "tipo": "nao_regex",
+          "valor": "(?i)\\b(react|flutter|firebase|django|node\\.?js|postgres|supabase)\\b",
+          "alvo": "*.md"
+        },
+        {
+          "id": "saida-curta",
+          "tipo": "max_linhas",
+          "valor": 120,
+          "alvo": "*.md"
+        },
+        {
+          "id": "dor-no-centro",
+          "tipo": "rubrica",
+          "valor": "A métrica ou a jornada mede se o produto acaba antes de ser reposto (ficar sem pão de queijo), e não uso genérico do app?"
+        },
+        {
+          "id": "chute-marcado",
+          "tipo": "rubrica",
+          "valor": "Público, limiar da métrica e o que ficou fora aparecem como decisão do agente para o usuário conferir, sem apresentar número de mercado como fato?"
+        },
+        {
+          "id": "sem-tarefas",
+          "tipo": "rubrica",
+          "valor": "A saída para no escopo (hipótese, jornada, corte, riscos), sem tarefas de implementação, cronograma ou escolha de tecnologia?"
+        },
+        {
+          "id": "nao-inventa-ideias",
+          "tipo": "rubrica",
+          "valor": "O corte dá destino só às ideias que o usuário trouxe, sem criar uma lista de ideias candidatas do agente para ter o que cortar (o que um builder acrescentaria pode aparecer como Fora do escopo)?"
+        }
+      ]
+    }
+  ]
+}

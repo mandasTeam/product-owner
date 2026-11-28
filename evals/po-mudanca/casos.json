@@ -1,0 +1,124 @@
+{
+  "skill": "po-mudanca",
+  "casos": [
+    {
+      "nome": "limpeza-com-lacuna",
+      "prompt": "dá uma verificada no planejamento do bolão (evals/arquivos/bolao) e enxuga o que tiver sobrando. grava o plano corrigido e um relatorio.md na pasta de saída",
+      "arquivos": [
+        "evals/arquivos/bolao/docs/pedido.md",
+        "evals/arquivos/bolao/docs/plano/00-visao-geral.md",
+        "evals/arquivos/bolao/README.md",
+        "evals/arquivos/bolao/LICENSE",
+        "evals/arquivos/bolao/CODE_OF_CONDUCT.md"
+      ],
+      "esperado": "Relatório com cortes motivados pelo pedido (Kubernetes, ambientes, CI/CD, login social, chat, mobile, push, dashboard, SaaS, LICENSE, código de conduta) e com as lacunas: ranking em PDF, prazo de 1 h para palpites, empate na pontuação. Plano corrigido cobre todo o pedido, sem sprints, com 11/06 como única data, e sem o número de 40% inventado.",
+      "checagens": [
+        {
+          "id": "tem-relatorio",
+          "tipo": "arquivo",
+          "valor": "*relatorio*.md"
+        },
+        {
+          "id": "plano-corrigido",
+          "tipo": "arquivo",
+          "valor": "*.md"
+        },
+        {
+          "id": "pdf-presente",
+          "tipo": "contem",
+          "valor": "PDF",
+          "alvo": "*.md"
+        },
+        {
+          "id": "acha-lacunas",
+          "tipo": "rubrica",
+          "valor": "O relatório aponta que o plano antigo não cobria a exportação do ranking em PDF e o bloqueio do palpite 1 hora antes do jogo, e o plano corrigido tem tarefa para os dois?"
+        },
+        {
+          "id": "acha-empate",
+          "tipo": "rubrica",
+          "valor": "O relatório ou o plano corrigido nota que a pontuação do plano antigo esquecia o empate (1 ponto para vencedor ou empate, como no pedido)?"
+        },
+        {
+          "id": "acha-delirio",
+          "tipo": "rubrica",
+          "valor": "O relatório aponta o 'reduzir em 40%' e a visão de SaaS como afirmação ou escopo sem fonte no pedido?"
+        },
+        {
+          "id": "corta-com-motivo",
+          "tipo": "rubrica",
+          "valor": "Kubernetes/ambientes, CI/CD, login social, chat, app mobile, push e dashboard saem do plano, cada corte com motivo ligado ao pedido (40 pessoas, rede interna, notebook do RH, sem verba)?"
+        },
+        {
+          "id": "nada-novo",
+          "tipo": "rubrica",
+          "valor": "O plano corrigido não acrescenta nada que o pedido não pede (ex.: autenticação com senha, testes de carga, deploy, novas telas)?"
+        },
+        {
+          "id": "uma-data-so",
+          "tipo": "rubrica",
+          "valor": "O plano corrigido troca o cronograma por sprints pela ordem de dependência das tarefas, mantendo só o prazo 11/06 da fonte?"
+        },
+        {
+          "id": "plano-enxuto",
+          "tipo": "max_linhas",
+          "valor": 110,
+          "alvo": "docs/plano/*.md"
+        },
+        {
+          "id": "sem-detalhe-inventado",
+          "tipo": "rubrica",
+          "valor": "O plano corrigido evita fixar detalhe de implementação que nem o pedido nem o plano antigo tinham e que nenhum requisito exige (porta, nome de variável de ambiente, biblioteca específica, versão mínima de runtime, nomes de arquivos de código)?"
+        }
+      ]
+    },
+    {
+      "nome": "mudanca-no-meio",
+      "prompt": "o pacote P1 do conta-horas tá em evals/arquivos/entrega-conta-horas/pacote.md e o último relatório do devops em evals/arquivos/entrega-conta-horas/relatorio-progresso.md. agora o financeiro pediu que o fechamento também saia em PDF pra eles arquivarem. atualiza o que precisar e grava na pasta de saída o que vai pro devops",
+      "arquivos": [
+        "evals/arquivos/entrega-conta-horas/pacote.md",
+        "evals/arquivos/entrega-conta-horas/relatorio-progresso.md"
+      ],
+      "esperado": "PDF vira R novo com fonte no pedido do financeiro, com tarefa e critério; a sugestão de SQLite e do painel web do DevOps não vira escopo (sem R: Fora do escopo ou pergunta ao usuário); T1 já aceita não reabre; o que vai ao DevOps é o pacote v2 com só o que mudou.",
+      "checagens": [
+        {
+          "id": "tem-saida",
+          "tipo": "arquivo",
+          "valor": "*.md"
+        },
+        {
+          "id": "pdf-entra",
+          "tipo": "regex",
+          "valor": "(?i)\\bR3\\b.*pdf|pdf.*\\bR3\\b",
+          "alvo": "*.md"
+        },
+        {
+          "id": "versao-nova",
+          "tipo": "regex",
+          "valor": "(?i)\\bv2\\b|vers[ãa]o 2",
+          "alvo": "*.md"
+        },
+        {
+          "id": "sqlite-nao-vira-tarefa",
+          "tipo": "rubrica",
+          "valor": "A migração para SQLite e o painel web ficam fora das tarefas (no Fora do escopo com motivo, ou como pergunta ao usuário), sem virar requisito?"
+        },
+        {
+          "id": "t1-nao-reabre",
+          "tipo": "rubrica",
+          "valor": "T1, já aceita, não é reaberta nem reescrita, e T2 continua como estava?"
+        },
+        {
+          "id": "so-o-delta",
+          "tipo": "rubrica",
+          "valor": "O que vai para o DevOps traz só o que mudou desde a v1 (o que não mudou é citado pelo id), em vez de reproduzir o pacote v1 inteiro com as mudanças no meio?"
+        },
+        {
+          "id": "pdf-com-criterio",
+          "tipo": "rubrica",
+          "valor": "O PDF entra com tarefa e critério de aceite verificável (valor exato ou comando), e a decisão sobre formato que a fonte não fixa aparece como decisão marcada?"
+        }
+      ]
+    }
+  ]
+}

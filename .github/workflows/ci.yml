@@ -18,5 +18,7 @@ jobs:
       - run: pip install -r tools/requirements.txt
       - name: Arte do README gera sem erro
         run: python tools/build_banner.py
-      - name: A skill passa na própria auditoria
-        run: python skills/product-owner/scripts/auditar_escopo.py .
+      - name: O repo passa na auditoria de escopo da própria skill
+        run: python skills/po-escopo/scripts/auditar_escopo.py .
+      - name: Os casos de teste das skills são JSON válido
+        run: python -c "import glob, json; [json.load(open(p, encoding='utf-8')) for p in glob.glob('evals/*/*.json')]"

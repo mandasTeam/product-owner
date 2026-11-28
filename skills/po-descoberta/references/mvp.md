@@ -67,7 +67,7 @@ substitua por usuário fixo, dado semeado ou operação manual feita pelo time.
 
 Para cada suposição que mata a ideia se for falsa: como o MVP a testa e o que observar. Risco
 técnico desconhecido (a API existe? o dado está disponível?) é fato levantável: protótipo
-descartável no passo 4 do procedimento, antes de fechar o escopo.
+descartável (passo 4 da `po-escopo`), antes de fechar o escopo.
 
 ## Sinais de MVP inchado
 

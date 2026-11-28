@@ -1,7 +1,7 @@
 # Modelos
 
 Esqueletos mínimos. Seção que não tem conteúdo real no projeto não entra — não deixe título
-vazio "para depois". No plano: §0 só no modo MVP; §5 só com número ou fato que uma tarefa
+vazio "para depois". No plano: §0 só quando o escopo veio da `po-descoberta`; §5 só com número ou fato que uma tarefa
 ou decisão usa; §7 e o bloco "Tarefa dentro do plano" só no nível *implementação*.
 
 ## `docs/plano/00-visao-geral.md`
@@ -9,7 +9,7 @@ ou decisão usa; §7 e o bloco "Tarefa dentro do plano" só no nível *implement
 ```markdown
 # <Projeto> · Plano
 
-## 0. Hipótese (só no modo MVP)
+## 0. Hipótese (só quando veio da `po-descoberta`)
 H1: Para <segmento>, que <dor>, <solução> faz <resultado>.
 Métrica: <comportamento> ≥ <limiar> em <janela>, medido por <como>. Parada: <resultado>.
 Jornada: <passo> → <passo> → <resultado visível>
@@ -109,7 +109,7 @@ Atende: R2, R5 · Plano: docs/plano/00-visao-geral.md
 - <resultado mensurável, sem tecnologia>
 ```
 
-## Tabela do teste de necessidade (modo limpeza)
+## Tabela do teste de necessidade (modo limpeza da `po-mudanca`)
 
 ```markdown
 | Artefato | Atende | Quem usa / quando | Sem ele quebra | Decisão |

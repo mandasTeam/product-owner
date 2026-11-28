@@ -1,0 +1,37 @@
+[
+ {
+  "consulta": "o devops mandou o relatório da entrega do pacote 3, confere se dá pra aceitar",
+  "deve_disparar": true
+ },
+ {
+  "consulta": "o agente de dev disse que terminou a exportação, o relatório tá em relatorio.md. aprovo ou devolvo?",
+  "deve_disparar": true
+ },
+ {
+  "consulta": "confere se o que o time entregou da feature de cupons bate com os critérios de aceite da spec",
+  "deve_disparar": true
+ },
+ {
+  "consulta": "recebi o status do devops: tudo 'ok' nos testes. dá pra fechar a T4 ou falta alguma coisa?",
+  "deve_disparar": true
+ },
+ {
+  "consulta": "revisa o PR #30 e vê se o código tá bom antes do merge",
+  "deve_disparar": false,
+  "vizinha": "requesting-code-review"
+ },
+ {
+  "consulta": "roda os testes do projeto e me diz se tá passando",
+  "deve_disparar": false
+ },
+ {
+  "consulta": "o devops terminou o deploy, confere se o servidor subiu",
+  "deve_disparar": false,
+  "vizinha": "devops"
+ },
+ {
+  "consulta": "antes de mandar o claude implementar o login com 2FA quero uma spec decente com critério de aceite, escreve pra mim",
+  "deve_disparar": false,
+  "vizinha": "po-escopo"
+ }
+]

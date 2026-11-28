@@ -7,7 +7,7 @@ import textwrap
 import unittest
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[1] / "skills" / "product-owner" / "scripts" / "auditar_escopo.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "skills" / "po-escopo" / "scripts" / "auditar_escopo.py"
 
 
 def rodar(arquivos: dict[str, str], *args: str) -> tuple[int, str]:

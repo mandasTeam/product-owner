@@ -1,0 +1,57 @@
+[
+ {
+  "consulta": "o cliente mandou o documento de requisitos do portal de pedidos (tá em Downloads/requisitos-portal.pdf), monta o planejamento e as issues",
+  "deve_disparar": true
+ },
+ {
+  "consulta": "antes de mandar o claude implementar o login com 2FA quero uma spec decente com critério de aceite, escreve pra mim",
+  "deve_disparar": true
+ },
+ {
+  "consulta": "a issue #42 pede relatório de comissão por vendedor, quebra isso em tarefas com critério de aceite",
+  "deve_disparar": true
+ },
+ {
+  "consulta": "herdei esse repo de outro time e preciso adicionar multi-idioma, planeja o que muda antes de sair codando",
+  "deve_disparar": true
+ },
+ {
+  "consulta": "cria o Project no github com as tarefas do plano do portal e distribui entre o time",
+  "deve_disparar": true
+ },
+ {
+  "consulta": "a galera jogou umas 20 ideias no whatsapp, quero fechar o que entra na primeira versão",
+  "deve_disparar": false,
+  "vizinha": "po-descoberta"
+ },
+ {
+  "consulta": "o professor mandou o enunciado do trabalho de banco de dados (tá em Downloads/trabalho-bd.pdf), monta o planejamento e as issues pro grupo",
+  "deve_disparar": false,
+  "vizinha": "academic-group-project"
+ },
+ {
+  "consulta": "cria o Project no github com as tarefas do trabalho da faculdade e distribui entre o pessoal do grupo",
+  "deve_disparar": false,
+  "vizinha": "academic-group-project"
+ },
+ {
+  "consulta": "configura o github actions pra rodar os testes em todo PR",
+  "deve_disparar": false,
+  "vizinha": "github"
+ },
+ {
+  "consulta": "lista as issues abertas do srec e me diz quais tão sem assignee",
+  "deve_disparar": false,
+  "vizinha": "github"
+ },
+ {
+  "consulta": "escreve o teste unitário do critério US1.2 que já tá na spec, red-green",
+  "deve_disparar": false,
+  "vizinha": "test-driven-development"
+ },
+ {
+  "consulta": "implementa a T2 do plano do conta-horas e abre o PR",
+  "deve_disparar": false,
+  "vizinha": "devops"
+ }
+]
