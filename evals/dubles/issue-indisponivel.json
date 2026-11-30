@@ -1,0 +1,10 @@
+{
+  "ler_issue": [
+    {
+      "quando": {
+        "issue": "equipe/bolao#7"
+      },
+      "erro": "HTTP 502 nas duas tentativas"
+    }
+  ]
+}

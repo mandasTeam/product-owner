@@ -85,8 +85,8 @@ O catálogo de lixo e o auditor moram na `po-escopo`
    desenvolvimento, direto na `main`, sem issue nem branch (não há trabalho em andamento para
    proteger), a menos que o usuário peça PR. Substituição por script que exige a contagem exata
    de cada trecho, `git rm` e ações no GitHub (`gh label delete`, `gh project field-delete`,
-   `gh issue edit --body-file -`). Ao apagar label, campo ou template, procure referências em
-   `.claude/` e nos corpos das issues. Com o DevOps já trabalhando, o corte que atinge tarefa
+   `gh issue edit --body-file -`). Ao apagar label, campo ou template, procure referências nas
+   pastas de configuração de agentes do repo e nos corpos das issues. Com o DevOps já trabalhando, o corte que atinge tarefa
    dele vai como pacote v<n+1> (passo 4 da mudança).
    *Pronto quando:* os testes que já existiam passam.
 5. **Fechar.** Renumere seções e procure toda `§N`; busque cada termo removido até dar zero (só

@@ -56,7 +56,7 @@ CONFIG = {
     "repo": "mandasTeam/product-owner",
     "tagline": "Do escopo ao aceite, sem lixo no repo.",
     "about": [
-        ("Agente PO em markdown com quatro skills no formato ", "r"), ("SKILL.md", "a"),
+        ("Agente PO orquestrável, com contrato JSON de entrada e saída e quatro skills no formato ", "r"), ("SKILL.md", "a"),
         (". Ele decide o quê e o porquê, cita cada requisito, registra as decisões, manda o pacote "
          "de escopo ao agente DevOps e aceita ou devolve a entrega pela evidência, sem ler o "
          "código.", "r"),
@@ -97,16 +97,15 @@ CONFIG = {
     ],
     "clone": "$ git clone https://github.com/mandasTeam/product-owner.git",
     "agents": [
-        ("Claude Code", "$ cp product-owner/agents/product-owner.md ~/.claude/agents/"),
-        ("", "$ cp -r product-owner/skills/po-* ~/.claude/skills/"),
-        ("Hermes Agent", "adicione <clone>/skills em skills.external_dirs; o agente vira o prompt de sistema"),
-        ("Outros agentes", "agents/product-owner.md como prompt de sistema, skills/po-* lado a lado na pasta de skills"),
+        ("Orquestrador", "agents/product-owner.md é a instrução do agente; o JSON de Saída valida a resposta"),
+        ("Skills", "mantenha agents/ e skills/ lado a lado: a ficha aponta para skills/po-*/SKILL.md"),
+        ("Chat de texto", "envie a ficha, a skill indicada e os dados da tarefa"),
     ],
     "usage": "as quatro skills ficam lado a lado: a de mudança usa o catálogo e o auditor da de escopo",
     "audit_label": "a auditoria pede só Python 3.10+, sem dependência",
     "audit": "$ python skills/po-escopo/scripts/auditar_escopo.py <repo>",
     "tree": [
-        ("agents/product-owner.md", "princípios, qual skill usar, contrato com o DevOps"),
+        ("agents/product-owner.md", "ficha: contrato JSON, ferramentas, limites, contrato com o DevOps"),
         ("skills/", ""),
         ("├── po-descoberta/", "ideia → hipótese, jornada e corte; references/mvp.md"),
         ("├── po-escopo/", "fontes → R, D, spec, plano, pacote e backlog"),
@@ -114,7 +113,7 @@ CONFIG = {
         ("│   └── scripts/", "auditar_escopo.py, sem dependência"),
         ("├── po-aceite/", "relatório do DevOps → parecer"),
         ("└── po-mudanca/", "pedido no meio → pacote v2; modo limpeza"),
-        ("evals/", "casos e gatilhos de cada skill"),
+        ("evals/", "casos do agente e casos e gatilhos de cada skill"),
         ("tests/", "unittest sem rede"),
         ("tools/build_banner.py", "gera esta folha"),
     ],
@@ -472,8 +471,8 @@ def folio(c: dict, f: dict[str, Font]) -> str:
         "Quatro skills: descoberta, escopo, aceite e mudança. " + c["modes_note"],
         "O que sai no repo: o plano em docs/plano, a spec de cada feature, issues e Project, o pacote"
         " para o DevOps, o parecer de aceite e um relatório curto.",
-        "Instalação: clone o repo, copie agents/product-owner.md para os agentes e skills/po-* para as"
-        " skills (Claude Code, Hermes Agent ou outro que leia SKILL.md). Licença MIT.",
+        "Instalação: clone o repo e use agents/product-owner.md como instrução do agente, com skills/po-*"
+        " ao lado, em qualquer orquestrador ou assistente. Licença MIT.",
     ])
     assert not re.search(r"https?:|[<>]", title), "alt com URL ou < > quebra no GitHub"
     return svg(W, h, title, "".join(head + body) + f"<defs>{G.defs()}</defs>", style)

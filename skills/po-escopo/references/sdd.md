@@ -18,7 +18,7 @@ pacote para o DevOps → aceite pela evidência.**
 - Projeto pequeno, uma feature: sem pasta `specs/`; as histórias e critérios ficam na seção de
   tarefas do plano. A pasta só existe quando há mais de uma feature especificada.
 - Princípios que valem para toda feature (stack fixa, "sem dependência externa") são D no
-  plano, ou ficam no `AGENTS.md`/`CLAUDE.md` que o repo já tiver. Não crie um arquivo de
+  plano, ou ficam no arquivo de instruções para agentes que o repo já tiver. Não crie um arquivo de
   "constituição" separado: seria a segunda fonte.
 - Não copie o andaime de ferramentas de SDD (pastas de scripts, templates, comandos): use só os
   arquivos que alguma feature preenche.
