@@ -23,6 +23,8 @@ jobs:
           persist-credentials: false
       - name: Auditar a ficha do agente
         run: python .auditores/skills/agent-author/scripts/auditar_agente.py agents/product-owner.md
+      - name: Os arquivos de Claude Code e Codex batem com a ficha
+        run: python tools/gerar_adaptadores.py --verificar
       - run: python -m unittest discover -s tests -v
       - run: pip install -r tools/requirements.txt
       - name: Arte do README gera sem erro
